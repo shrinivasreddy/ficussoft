@@ -1,6 +1,8 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 
-export const metadata = {
+export const metadata: Metadata = {
+  alternates: { canonical: '/privacy/' },
   title: 'Cookie Policy | FicusSoft',
   description: 'How FicusSoft uses a first-party cookie to remember your cookie-notice preference.',
 };
@@ -8,7 +10,7 @@ export const metadata = {
 export default function PrivacyPage() {
   return (
     <main className="policy-page">
-      <header><Link href="/" aria-label="Return to FicusSoft home">← FicusSoft</Link><span>PRIVACY · COOKIE NOTICE</span></header>
+      <header><Link href="/" prefetch={false} aria-label="Return to FicusSoft home">← FicusSoft</Link><span>PRIVACY · COOKIE NOTICE</span></header>
       <article>
         <p className="policy-date">Effective October 29, 2026</p>
         <h1>Cookie<br/><em>Policy.</em></h1>
@@ -19,7 +21,7 @@ export default function PrivacyPage() {
         <section><h2>Managing your choice</h2><p>You can remove the cookie at any time using your browser’s site-data or cookie settings. The notice will appear again on your next visit.</p></section>
         <section><h2>Contact</h2><p>Questions about this policy can be sent to <a href="mailto:swaroop@ficussoft.com">swaroop@ficussoft.com</a>.</p></section>
       </article>
-      <footer><Link href="/">Return to FicusSoft</Link><span>© {new Date().getFullYear()} FicusSoft</span></footer>
+      <footer><Link href="/" prefetch={false}>Return to FicusSoft</Link><span>© {new Date().getFullYear()} FicusSoft</span></footer>
     </main>
   );
 }

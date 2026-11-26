@@ -29,6 +29,9 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  ...(process.env.FICUS_STATIC_EXPORT === '1'
+    ? { output: 'export' as const, distDir: '.next-cpanel', trailingSlash: true, images: { unoptimized: true } }
+    : {}),
   poweredByHeader: false,
   async headers() {
     return [{ source: '/(.*)', headers: securityHeaders }];

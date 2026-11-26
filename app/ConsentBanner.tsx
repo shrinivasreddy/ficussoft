@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
 const CONSENT_COOKIE = 'ficussoft_cookie_consent';
@@ -8,7 +7,7 @@ const SECURE_CONSENT_COOKIE = '__Host-ficussoft_cookie_consent';
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 
 function hasConsentCookie() {
-  return document.cookie.split('; ').some((cookie) =>
+  return document.cookie.split(';').map(cookie => cookie.trim()).some((cookie) =>
     cookie === `${SECURE_CONSENT_COOKIE}=accepted` || cookie === `${CONSENT_COOKIE}=accepted`,
   );
 }
@@ -33,12 +32,12 @@ export default function ConsentBanner() {
   if (!visible) return null;
 
   return (
-    <aside className="consent-banner" role="dialog" aria-modal="true" aria-labelledby="consent-title" aria-describedby="consent-copy">
+    <aside className="consent-banner" role="region" aria-labelledby="consent-title" aria-describedby="consent-copy">
       <div>
         <span>COOKIE NOTICE</span>
         <h2 id="consent-title">We use a simple cookie.</h2>
         <p id="consent-copy">
-          We use one first-party cookie to remember that you accepted this notice. We do not use analytics or advertising cookies. Read our <Link href="/privacy">Cookie Policy</Link>.
+          We use one first-party cookie to remember that you accepted this notice. We do not use analytics or advertising cookies. Read our <a href="/privacy/">Cookie Policy</a>.
         </p>
       </div>
       <div className="consent-actions">

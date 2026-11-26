@@ -1,0 +1,26 @@
+# FicusSoft static export. DNS and cPanel domain settings stay unchanged.
+DirectoryIndex index.html
+Options -Indexes
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^index\.php$ / [R=301,L]
+RewriteRule ^about\.php$ / [R=301,L]
+RewriteRule ^service\.php$ /#capabilities [R=301,L,NE]
+RewriteRule ^(portfolio|clients)\.php$ /#work [R=301,L,NE]
+RewriteRule ^contact-us\.php$ /#contact [R=301,L,NE]
+# Retired PHP entry points must never execute the previous website.
+RewriteRule \.(php[0-9]?|phtml)$ - [R=404,L,NC]
+</IfModule>
+
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "DENY"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'none'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://images.unsplash.com; font-src 'self' data:; connect-src 'self'; media-src 'none'; manifest-src 'self'; worker-src 'self' blob:; upgrade-insecure-requests"
+<FilesMatch "\.html$">
+Header set Cache-Control "no-cache, max-age=0, must-revalidate"
+</FilesMatch>
+</IfModule>
